@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Mizoram Sumo Service — Mizoram inter-district Sumo seat booking (movie-ticket style seat map). Demo build, no real payment.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"mizoramsumoservice","scripts":{"dev":"node server.js","start":"node server.js"},"version":"0.1.0"}

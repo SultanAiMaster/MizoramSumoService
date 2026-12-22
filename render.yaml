@@ -1,0 +1,29 @@
+# Render Blueprint — Mizoram Sumo Service
+# Deploy: Render dashboard → New → Blueprint → repo select karo.
+# Ye file sirf config hai; isse khud se kuch deploy nahi hota.
+services:
+  - type: web
+    name: mizoramsumoservice
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Neeche wali keys Render dashboard mein haath se bharni hain
+      # (sync: false ka matlab hai: dashboard par value maangi jayegi,
+      #  repo mein kabhi nahi likhni).
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false

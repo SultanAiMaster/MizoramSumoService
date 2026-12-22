@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="lus"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mizoram Sumo Service — Mizoram Sumo Seat Booking (Demo)</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header>
+  <h1>🚙 Mizoram Sumo Service</h1>
+  <p data-i18n="tagline">Mizoram inter-district Sumo booking — movie-ticket style seats.</p>
+  <p><b>DEMO</b> — <span data-i18n="demoNote">no real payment, sample data, no real WhatsApp sent.</span></p>
+  <div class="row">
+    <span data-i18n="langLabel">Ṭawng / Language:</span>
+    <button id="langMi" class="langBtn active">Mizo</button>
+    <button id="langEn" class="langBtn">English</button>
+  </div>
+  <nav>
+    <button data-view="passenger" class="active" data-i18n="navPassenger">Passenger</button>
+    <button data-view="parcel" data-i18n="navParcel">Parcel</button>
+    <button data-view="chatbot" data-i18n="navChatbot">WhatsApp Bot</button>
+    <button data-view="counter" data-i18n="navCounter">Counter Login</button>
+    <button data-view="mybooking" data-i18n="navMyBooking">My Booking</button>
+  </nav>
+</header>
+<main>
+
+<section id="view-passenger">
+  <h2 data-i18n="loginTitle">1. Login / Register — Passenger</h2>
+  <div class="row">
+    <label><span data-i18n="name">Hming / Name</span> <input id="uname" placeholder="Sultan Ahmed"></label>
+    <label><span data-i18n="phone">Phone</span> <input id="uphone" placeholder="9615030433"></label>
+    <label><span data-i18n="password">Password</span> <input id="upass" type="password" placeholder="••••••"></label>
+    <button id="registerBtn" data-i18n="register">Register</button>
+    <button id="loginBtn" data-i18n="login">Login</button>
+  </div>
+  <p id="userStatus" class="hint"></p>
+
+  <h2 data-i18n="searchTitle">2. Search a Sumo — Sumo zawng rawh</h2>
+  <div class="row">
+    <label><span data-i18n="from">Aṭanga / From</span> <select id="from"></select></label>
+    <label><span data-i18n="to">Thlenna / To</span> <select id="to"></select></label>
+    <label><span data-i18n="date">Ni / Date</span> <input type="date" id="date" value="2026-12-22"></label>
+    <button id="searchBtn" data-i18n="search">Zawng / Search</button>
+  </div>
+  <p class="hint" data-i18n="sundayHint">Pathianni (Sunday): most Sumo counters are closed — no trips shown on Sundays. Departures 06:00–08:00.</p>
+  <div id="trips"></div>
+
+  <div id="seatBox" hidden>
+    <h2><span data-i18n="pickSeats">Pick your seats — Ṭhutna thlang rawh</span> — <span id="tripLabel"></span></h2>
+    <div class="legend"><span class="seat avail"></span> <span data-i18n="available">A awm / Available</span> <span class="seat booked"></span> <span data-i18n="booked">Booked tawh / Booked</span> <span class="seat sel"></span> <span data-i18n="selected">Thlan tawh / Selected</span></div>
+    <div id="seatMap"></div>
+    <p><span data-i18n="selectedSeats">Selected:</span> <b id="selSeats">—</b> &nbsp; <span data-i18n="fare">Man / Fare:</span> ₹<b id="fareAmt">0</b> + <span data-i18n="fee">platform fee</span> ₹<b id="feeAmt">0</b> (ESTIMATE ₹25/seat) = <b>₹<span id="totalAmt">0</span></b></p>
+    <div class="row">
+      <label><span data-i18n="name">Hming / Name</span> <input id="pname" placeholder="Sultan Ahmed"></label>
+      <label><span data-i18n="phone">Phone</span> <input id="pphone" placeholder="9615030433"></label>
+    </div>
+    <p><span data-i18n="payMethod">Pekna / Payment:</span>
+      <label><input type="radio" name="paym" value="UPI" checked> UPI (DEMO)</label>
+      <label><input type="radio" name="paym" value="Card"> Card (DEMO)</label>
+    </p>
+    <button id="payBtn" data-i18n="payConfirm">Pe rawh &amp; Confirm — Pay (DEMO) &amp; Confirm</button>
+    <div id="confirmBox"></div>
+  </div>
+</section>
+
+<section id="view-parcel" hidden>
+  <h2 data-i18n="parcelTitle">Parcel Booking — Parcel book rawh</h2>
+  <p class="hint" data-i18n="parcelHint">Price ESTIMATE: ₹30 base + ₹10/kg. Delivery only with photo proof.</p>
+  <div class="row">
+    <label><span data-i18n="from">Aṭanga / From</span> <select id="pfrom"></select></label>
+    <label><span data-i18n="to">Thlenna / To</span> <select id="pto"></select></label>
+    <label><span data-i18n="date">Ni / Date</span> <input type="date" id="pdate" value="2026-12-22"></label>
+    <label><span data-i18n="weight">Weight (kg)</span> <input id="pweight" type="number" min="0" step="0.5" value="2"></label>
+  </div>
+  <div class="row">
+    <label><span data-i18n="sender">Sender hming / Sender name</span> <input id="psender" placeholder="Sultan Ahmed"></label>
+    <label><span data-i18n="senderPhone">Sender phone</span> <input id="psenderPhone" placeholder="9615030433"></label>
+    <label><span data-i18n="receiver">Receiver hming / Receiver name</span> <input id="preceiver" placeholder="Lalruata"></label>
+    <label><span data-i18n="receiverPhone">Receiver phone</span> <input id="preceiverPhone" placeholder="96150..."></label>
+    <label><span data-i18n="parcelDesc">Parcel description</span> <input id="pdesc" placeholder="e.g. ginger 2 kg"></label>
+  </div>
+  <p><span data-i18n="parcelPrice">Price (ESTIMATE):</span> ₹<b id="parcelPrice">50</b></p>
+  <button id="parcelBtn" data-i18n="bookParcel">Parcel Book — Book parcel</button>
+  <div id="parcelOut"></div>
+  <h3 data-i18n="parcelDelivered">Mark delivered — Photo proof nen</h3>
+  <div class="row">
+    <label><span data-i18n="parcelId">Parcel ID</span> <input id="pdelivId" placeholder="MSS-P101"></label>
+    <label><input type="checkbox" id="pphoto"> <span data-i18n="photoProof">Photo proof taken / Thlalak lak a ni tawh</span></label>
+    <button id="parcelDelivBtn" data-i18n="markDelivered">Delivered ti rawh / Mark delivered</button>
+  </div>
+  <div id="parcelDelivOut"></div>
+</section>
+
+<section id="view-chatbot" hidden>
+  <h2 data-i18n="botTitle">WhatsApp Bot — Mizoram Sumo Service Bot (DEMO)</h2>
+  <p class="hint" data-i18n="botHint">Demo simulator only — no real WhatsApp message is sent. Bot replies in Mizo. Try: "Aizawl Champhai 22 Dec seat 2" or a booking ID like "MSS-1001".</p>
+  <div id="chatLog" class="chatlog"></div>
+  <div class="row">
+    <input id="chatInput" placeholder="Aizawl Champhai 22 Dec seat 2" style="flex:1">
+    <button id="chatSend" data-i18n="send">Thawn / Send</button>
+  </div>
+  <div class="row">
+    <button class="quick" data-msg="Aizawl Champhai 22 Dec seat 2">Aizawl → Champhai, 2 seats</button>
+    <button class="quick" data-msg="Aizawl Lunglei 22 Dec seat 1">Aizawl → Lunglei, 1 seat</button>
+    <button class="quick" data-msg="MSS-1001">Check MSS-1001</button>
+  </div>
+  <h3 data-i18n="botTemplates">Bot message templates — Bot thuchah</h3>
+  <pre id="botTemplates"></pre>
+</section>
+
+<section id="view-counter" hidden>
+  <h2 data-i18n="counterTitle">Counter Login / Register (demo: aizawl-counter / demo123)</h2>
+  <div class="row">
+    <label><span data-i18n="counterName">Counter hming / Counter name</span> <input id="cname" placeholder="Aizawl Counter"></label>
+    <label><span data-i18n="area">Area / District</span> <select id="carea"></select></label>
+    <label><span data-i18n="counterPhone">Counter phone</span> <input id="cphone" placeholder="9615030433"></label>
+    <label><span data-i18n="username">Username</span> <input id="cuser" value="aizawl-counter"></label>
+    <label><span data-i18n="password">Password</span> <input id="cpass" type="password" value="demo123"></label>
+    <button id="clogin" data-i18n="login">Login</button>
+    <button id="cregister" data-i18n="registerCounter">Register counter</button>
+  </div>
+  <div id="counterDash" hidden>
+    <h3 id="counterName"></h3>
+    <p class="hint" data-i18n="counterHint">Update time, Sumo number, driver mobile, total seats — the passenger seat map updates instantly. Manual booking uses the same seat map, so no double booking.</p>
+    <div class="row">
+      <label><span data-i18n="sumosAtCounter">Sumo at counter / Counter-a Sumo zat</span> <input id="csumos" type="number" min="0" value="3"></label>
+      <button id="saveCounterBtn" data-i18n="save">Save / Dah ṭha rawh</button>
+    </div>
+    <div id="counterTrips"></div>
+    <h3 data-i18n="addSumo">Add a Sumo — Sumo thar dah rawh</h3>
+    <div class="row"><label><span data-i18n="from">Aṭanga / From</span> <select id="nfrom"></select></label><label><span data-i18n="to">Thlenna / To</span> <select id="nto"></select></label>
+    <label><span data-i18n="time">Hun / Time</span> <input id="ntime" value="06:00"></label><label><span data-i18n="sumoNo">Sumo No</span> <input id="nsumo" placeholder="MZ01-1234"></label>
+    <label><span data-i18n="driverMobile">Driver mobile</span> <input id="ndriver" placeholder="96150..."></label><label><span data-i18n="fare">Man / Fare ₹</span> <input id="nfare" type="number" value="500"></label>
+    <button id="addTrip" data-i18n="addSumoBtn">Add Sumo</button></div>
+  </div>
+</section>
+
+<section id="view-mybooking" hidden>
+  <h2 data-i18n="findBooking">Find my booking — Booking zawng rawh</h2>
+  <label><span data-i18n="bookingId">Booking ID</span> <input id="bid" placeholder="MSS-1001"></label>
+  <button id="findBtn" data-i18n="search">Zawng / Search</button>
+  <div id="bookingOut"></div>
+</section>
+</main>
+<footer><p data-i18n="footer">All 11 districts: Aizawl, Lunglei, Champhai, Serchhip, Kolasib, Mamit, Lawngtlai, Saiha, Khawzawl, Saitual, Hnahthial. Fares: Aizawl–Champhai ₹500–700, Aizawl–Lunglei ₹450–600 (sourced); other fares are ESTIMATES.</p></footer>
+<script src="app.js"></script></body></html>
